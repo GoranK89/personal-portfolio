@@ -1,0 +1,330 @@
+.services {
+  background-color: $rich-black;
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  &__shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.05;
+
+    &--1 {
+      width: 500px;
+      height: 500px;
+      background: $burnt-sienna;
+      top: -100px;
+      right: -200px;
+    }
+
+    &--2 {
+      width: 400px;
+      height: 400px;
+      background: $bittersweet;
+      bottom: -150px;
+      left: -150px;
+      opacity: 0.03;
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    .section-title {
+      font-family: $font-header;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: $white-primary;
+      margin-bottom: 0.75rem;
+      position: relative;
+      display: inline-block;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, $burnt-sienna, $bittersweet);
+      }
+    }
+
+    .section-subtitle {
+      font-family: $font-body;
+      font-size: 1.1rem;
+      color: $white-subtle;
+      margin-top: 1.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+  }
+
+  .service-card {
+    background: rgba($eerie-black, 0.6);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: all 0.25s ease;
+    position: relative;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+
+    &:hover,
+    &.active {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+      border-left: 3px solid $burnt-sienna;
+
+      .service-card__icon {
+        color: $bittersweet;
+      }
+    }
+
+    &__header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    &__icon {
+      color: $burnt-sienna;
+      margin-right: 1rem;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+
+      i {
+        font-size: 1.8rem;
+      }
+    }
+
+    &__title {
+      font-family: $font-header;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: $white-primary;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    &__description {
+      font-family: $font-body;
+      font-size: 1rem;
+      color: $white-muted;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    &__benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 0.8rem;
+        font-family: $font-body;
+        color: $white-soft;
+        font-size: 0.93rem;
+
+        i {
+          color: $bittersweet;
+          font-size: 0.9rem;
+          margin-right: 0.75rem;
+          margin-top: 0.2rem;
+        }
+
+        span {
+          line-height: 1.4;
+        }
+      }
+    }
+  }
+
+  &__cta {
+    background: linear-gradient(
+      45deg,
+      rgba($burnt-sienna, 0.15),
+      rgba($bittersweet, 0.1)
+    );
+    border: 1px solid rgba($burnt-sienna, 0.2);
+    border-radius: 16px;
+    padding: 3rem;
+    margin-top: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+
+    &-content {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      padding-right: 2rem;
+
+      h3 {
+        font-family: $font-header;
+        font-size: 1.8rem;
+        color: $white-primary;
+        margin: 0 0 0.8rem;
+      }
+
+      p {
+        font-family: $font-body;
+        font-size: 1.05rem;
+        color: $white-soft;
+        margin: 0;
+        max-width: 600px;
+        line-height: 1.6;
+      }
+    }
+
+    .btn-primary {
+      position: relative;
+      z-index: 1;
+      background: $burnt-sienna;
+      color: $white-primary;
+      padding: 1rem 2rem;
+      font-family: $font-header;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 15px rgba($burnt-sienna, 0.25);
+      white-space: nowrap;
+
+      &:hover {
+        background: $bittersweet;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba($bittersweet, 0.3);
+      }
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .services {
+    &__grid {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .services {
+    padding: 5rem 0;
+
+    &__header {
+      .section-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    &__grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    &__cta {
+      padding: 2.5rem;
+      flex-direction: column;
+      text-align: center;
+
+      &-content {
+        padding-right: 0;
+        margin-bottom: 1.5rem;
+
+        h3 {
+          font-size: 1.7rem;
+        }
+
+        p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .services {
+    &__header {
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    .service-card {
+      padding: 1.75rem 1.5rem;
+
+      &__header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      &__icon {
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+      }
+
+      &__title {
+        font-size: 1.25rem;
+      }
+    }
+
+    &__cta {
+      padding: 2rem 1.5rem;
+
+      &-content {
+        h3 {
+          font-size: 1.5rem;
+        }
+
+        p {
+          font-size: 1rem;
+        }
+      }
+
+      .btn-primary {
+        padding: 0.9rem 1.75rem;
+      }
+    }
+  }
+}
